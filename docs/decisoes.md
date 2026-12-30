@@ -1,0 +1,15 @@
+# Decisões pendentes
+
+Todas as decisões abaixo estão abertas. A coluna de encaminhamento orienta a discussão. As etapas remetem ao [roadmap](roadmap.md).
+
+| ID | Questão a resolver | Encaminhamento proposto | Resolver até |
+| --- | --- | --- | --- |
+| D01 | Quais dispositivos e sistemas são prioritários? O primeiro uso precisa funcionar sem internet? É aceitável distribuir arquivos por HTTPS? | Descrever instalação, uso em campo e atualização para cada plataforma. Se houver exigência de primeiro uso offline, incluir distribuição por pacote local. | E1, antes de escolher a arquitetura |
+| D02 | Quais unidades serão aceitas, como interpretar separadores, quantas casas exibir e quais tolerâncias usar nos testes? | Começar com CAP/DAP em cm ou m, alturas e comprimentos em m e parcelas em m² ou ha. Montar uma tabela por grandeza com exemplos de entrada, precisão de exibição e tolerância justificada separadamente. | E1 para o núcleo e antes de cada nova grandeza |
+| D03 | O que salvar automaticamente? Como excluir, copiar e restaurar o histórico? | Avaliar salvamento explícito, exclusão confirmada e cópia estruturada para restauração. Definir o conteúdo de PDF e XLSX e os volumes de dados esperados. | E3, antes de definir o armazenamento definitivo |
+| D04 | Como tratar casca, altura comercial ou total, toco, ponta e diâmetro terminal zero? Oferecer estimativa com fator informado? | Documentar protocolos com exemplos de campo. Distinguir volume cubado, volume de referência e estimativa. Indicar quando o total é parcial. | E5 antes de volumes e E6 antes de cubagem |
+| D05 | Quais séries e indicadores estatísticos atender? Como lidar com ausências, parcela vazia e várias parcelas? | Avaliar os indicadores das [regras científicas](regras-cientificas.md). Começar pela parcela individual de área fixa. Definir separadamente outros desenhos de amostragem. | E4 |
+| D06 | Permitir apenas parâmetros de modelos documentados ou também expressões personalizadas? Como tratar extrapolação? | Priorizar modelos parametrizados com exemplo publicado. Definir validação de domínio e distinção entre fontes verificadas e configurações próprias. Se houver expressões livres, restringir operações e impedir execução de código arbitrário. | E7 |
+| D07 | Qual combinação de tecnologias atende às condições de campo e aos requisitos de manutenção? | Comparar as [alternativas técnicas](arquitetura.md) com base em D01 e D02. Registrar justificativa, riscos restantes e critérios para rever a escolha. | E1, antes da implementação |
+
+Ao resolver uma questão, registrar aqui a data, a escolha, as alternativas consideradas, a justificativa e a evidência. Atualizar o documento afetado e manter o identificador para rastrear a decisão.
