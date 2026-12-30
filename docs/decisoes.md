@@ -1,6 +1,15 @@
-# Decisões pendentes
+# Decisões do projeto
 
-Todas as decisões abaixo estão abertas. A coluna de encaminhamento orienta a discussão. As etapas remetem ao [roadmap](roadmap.md).
+O registro da entrevista abaixo atualiza o estado das decisões. A tabela preserva as questões e os critérios originais. D01 e D07 estão resolvidas, D02 está resolvida para E2 e D03–D06 continuam abertas. As etapas remetem ao [roadmap](roadmap.md).
+
+## Entrevista de E1 em 30/12/2026
+
+- **D01 resolvida.** Android e Windows com igual prioridade, primeiro acesso online aceito, navegador com opção de ícone. Play Store depois da validação pelo navegador (8A). Esse cenário favorece PWA.
+- **D02 resolvida para E2.** CAP/DAP em cm ou m, alturas e comprimentos em m, parcelas em m² ou ha. Exibição predefinida e ajustável. Vírgula ou ponto decimal sem separadores de milhares (10A). Convenções iniciais e tolerâncias do núcleo definidas pelo assistente nas [regras científicas](regras-cientificas.md). Completar tolerâncias das novas grandezas antes de implementá-las.
+- **D07 resolvida documentalmente.** O usuário delegou a escolha técnica ao assistente. A base adotada, alternativas e condições de revisão estão em [arquitetura](arquitetura.md). A escolha ainda precisa de validação prática.
+- **Interface e sequência.** Visual sóbrio com refinamento ao final. Começar com cálculo individual (9A), com ressalva do usuário sobre a facilidade da evolução. Reutilizar o motor por registro nas futuras tabelas. A entrada em lote exige identificação de árvores, validação e erros por linha e testes próprios. Não é considerada trivial.
+
+## Questões e critérios
 
 | ID | Questão a resolver | Encaminhamento proposto | Resolver até |
 | --- | --- | --- | --- |

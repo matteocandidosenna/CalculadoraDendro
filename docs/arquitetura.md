@@ -1,12 +1,12 @@
-# Avaliação preliminar da arquitetura
+# Arquitetura e avaliação técnica
 
-**Estado** — proposta em análise. Nenhuma tecnologia foi adotada ou instalada.
+**Estado** — base de E1 implementada para o escopo de E2. Dependências fixadas em package.json e package-lock.json. Evidências e limites da validação estão em [progresso](progresso.md).
 
 ## Distribuição e uso offline
 
-Uma PWA é candidata se houver acesso inicial a uma origem HTTPS para obter os arquivos e preparar o uso offline. Depois desse preparo, a aplicação deve abrir, calcular, consultar referências incorporadas, salvar e exportar com a rede desligada. A hospedagem estática serviria para distribuição e atualizações. Nenhum cálculo dependeria de uma API remota.
+Recomenda-se PWA para Android e Windows, com igual prioridade. O usuário aceitou primeiro acesso online para preparar o dispositivo, uso pelo navegador e opção de instalação por ícone. Depois desse preparo, a aplicação deve abrir, calcular, consultar referências incorporadas, salvar e exportar com a rede desligada. A hospedagem HTTPS serve para distribuição e atualizações. Nenhum cálculo dependerá de uma API remota.
 
-Se a primeira abertura também precisar ocorrer sem rede, comparar a PWA com um aplicativo empacotado, distribuído por arquivo ou mídia local. Esse caminho exige avaliar instalação e atualização por plataforma. A [decisão D01](decisoes.md) precede a escolha da tecnologia.
+A Play Store será avaliada depois da validação da versão pelo navegador, conforme escolha do usuário. Avaliar Trusted Web Activity com Bubblewrap para reaproveitar a aplicação web em um pacote Android. Essa opção exige associação verificada entre site e aplicativo. Capacitor é uma alternativa se surgirem integrações nativas. Confirmar instalação, offline, exportação e requisitos vigentes da loja antes de distribuir. Não há garantia de aprovação. Referências em [TWA](https://developer.chrome.com/docs/android/trusted-web-activity), [Bubblewrap](https://developer.chrome.com/docs/android/trusted-web-activity/quick-start) e [Capacitor](https://capacitorjs.com/docs).
 
 ## Limites entre componentes
 
@@ -21,16 +21,31 @@ Se a primeira abertura também precisar ocorrer sem rede, comparar a PWA com um 
 
 O registro proposto contém identificador, data, versão do formato e a [memória de cálculo](regras-cientificas.md). Uma equação editável deve ter sua configuração preservada no registro. Um recálculo com outra versão deve ser distinguível do resultado anterior.
 
-## Tecnologias candidatas
+## Base técnica adotada
 
-| Proposta | Benefício esperado | O que comparar ou testar antes de decidir |
+| Escolha | Justificativa | Alternativa ou verificação necessária |
 | --- | --- | --- |
-| PWA e Service Worker | Reuso da interface em celular e computador, com recursos em cache | Comparar com pacote local. Verificar abertura a frio sem rede, atualização interrompida e disponibilidade de fontes, fórmulas e exportadores. |
-| React e TypeScript | Componentes para formulários e contratos explícitos para grandezas | Comparar a complexidade com TypeScript sem framework em um fluxo simples e em uma tabela de trechos. Manter validação em tempo de execução. |
-| Tailwind CSS | Padronização visual das telas de entrada e consulta | Comparar com CSS convencional quanto à manutenção, legibilidade e tamanho dos arquivos locais. |
+| PWA e Service Worker | Uma interface nas duas plataformas, com recursos em cache após o primeiro uso online aceito | Pacote local se a primeira abertura offline se tornar necessária. Testar abertura sem rede e atualização interrompida em E2. |
+| React e TypeScript estrito | Componentes para formulários, tabelas e histórico previstos, com contratos de grandezas | TypeScript sem framework reduz dependências, mas exige coordenação manual das telas. Validar entradas em tempo de execução em ambos os casos. |
+| Vite | Construção de arquivos estáticos e ambiente local para React | Verificar tipos separadamente. Um framework com servidor seria reavaliado se surgisse necessidade concreta de processamento remoto. |
+| CSS Modules e variáveis CSS | Estilos por componente, base sóbria e poucas dependências | Tailwind foi considerado e fica fora da recomendação inicial. Reavaliar se surgir necessidade de classes utilitárias compartilhadas. |
 | IndexedDB | Histórico estruturado no navegador | Verificar cotas, falhas de gravação, migração e retenção nos dispositivos alvo. Comparar com banco embarcado se houver empacotamento. |
-| Vitest | Testes isolados do motor em TypeScript | Avaliar integração com o ambiente escolhido e complementar com testes reais de navegador para persistência e modo offline. |
+| Vitest | Testes isolados do motor em TypeScript integrados ao ambiente Vite | Complementar com testes reais de navegador para persistência e modo offline. |
 | Bibliotecas de PDF e XLSX a selecionar | Geração local de arquivos portáteis | Conferir licenças, tamanho, consumo de memória, acentuação, símbolos científicos e preservação de células numéricas. |
+
+Adotar funções puras no motor, composição de componentes e módulos por responsabilidade. Manter identificadores estáveis, formatos versionados e acesso ao armazenamento por contratos, preparando migrações futuras. Fixar versões compatíveis no início de E2 após conferir o ambiente. Referências em [React](https://react.dev/learn/build-a-react-app-from-scratch), [Vite](https://vite.dev/guide/), [verificação de tipos no Vite](https://vite.dev/guide/features.html), [TypeScript estrito](https://www.typescriptlang.org/tsconfig/strict.html) e [Vitest](https://vitest.dev/guide/).
+
+A matriz alvo é Chrome no Android e Chrome e Edge no Windows. Registrar versões efetivamente testadas. Emulação móvel ajuda na verificação da interface, mas a validação em Android físico permanece necessária em E8.
+
+## Implementação de E2
+
+O motor retorna dados e passos estruturados, sem relógio, armazenamento ou acesso ao navegador. A coordenação preserva a entrada textual e a versão do formato. Identificadores persistentes e datas serão acrescentados com o histórico em E3.
+
+A troca de unidade desloca o separador decimal no texto para preservar a medida digitada. Os resultados usam números de ponto flutuante sem arredondamento intermediário. Uma edição invalida o resultado anterior. A memória inclui fórmula, variáveis, substituição, resultado de cada etapa, hipóteses e identificação bibliográfica local.
+
+O processo de construção gera um Service Worker com a lista completa de recursos locais e uma versão derivada do conteúdo. Instalações incompletas descartam o cache novo. Atualizações aguardam o fechamento das janelas antigas. A ativação remove apenas caches antigos com o prefixo do aplicativo. IndexedDB e exportação não foram implementados neste bloco.
+
+O pacote contém ícones PNG e manifesto para instalação. A ferramenta Playwright verifica o manifesto e os recursos, mas a instalação pelo menu do navegador e pela Play Store não foi validada em aparelho físico.
 
 ## Riscos e evidências para a escolha
 

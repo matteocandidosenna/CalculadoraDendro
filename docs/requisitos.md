@@ -27,6 +27,7 @@ O escopo abaixo descreve o produto pretendido. A [ordem de entrega](roadmap.md) 
 
 - **Acesso** — concluir os fluxos essenciais sem pagamento, cadastro, envio de medições ou serviço remoto. Testar com a rede desligada desde a abertura, conforme o cenário de distribuição de [D01](decisoes.md).
 - **Uso em português brasileiro** — aceitar vírgula decimal, rejeitar separadores ambíguos e identificar campo, unidade esperada e correção em cada erro. Verificar a leitura em tela pequena e a navegação por teclado.
+- **Apresentação** — interface sóbria, com refinamento visual ao final. As primeiras telas já devem ter campos legíveis, unidades, mensagens claras e funcionamento adequado em celular e computador. Animações elaboradas não fazem parte do escopo solicitado.
 - **Transparência** — permitir consultar a memória de cálculo offline. Um erro de validação deve impedir que um resultado anterior apareça como resposta à entrada atual.
 - **Controle dos dados** — avisar quando uma gravação falhar, preservar os dados em uso para exportação e distinguir o histórico local de uma cópia externa. Nenhum formato de exportação deve exigir conexão.
 

@@ -10,6 +10,42 @@ Este documento define o contrato do motor e a base técnica inicial. Os exemplos
 4. **Precisão.** Usar a precisão disponível de π e conservar os valores numéricos sem arredondamento intermediário. Aplicar casas decimais apenas à apresentação. Nunca alimentar um cálculo ou uma célula numérica com o texto formatado da tela.
 5. **Memória.** Registrar método e versão, fonte, hipóteses, entradas originais, conversões, variáveis, fórmula, substituição, etapas intermediárias, resultado, unidade e avisos. A apresentação deve indicar quando exibe uma aproximação.
 
+## Convenções de entrada e apresentação de E1
+
+Estas são decisões de implementação do projeto, sem atribuição de precisão metrológica às medições.
+
+- Aceitar vírgula ou ponto como separador decimal, sem agrupamento de milhares. Assim, `12,5` e `12.5` representam o mesmo valor. `1.234` significa um inteiro e 234 milésimos. Informar essa convenção junto à entrada.
+- Remover espaços externos e validar o texto inteiro. Rejeitar espaços internos, separadores misturados ou repetidos, unidades no campo numérico e texto residual. `1.234,56`, `1 234` e `20cm` são inválidos. Não converter apenas um prefixo do texto.
+- Nos campos iniciais, usar notação decimal comum, com dígitos antes e depois do separador quando presente. Valores como `0,5` são válidos. Notação exponencial poderá ser avaliada para importação e modelos em blocos posteriores.
+- Exibir resultados em pt-BR. A alteração da unidade converte o valor existente, sem reinterpretar o número digitado como outra medida.
+- Oferecer ajuste de 0 a 8 casas decimais na apresentação. Se um resultado positivo parecer zero, indicar que é menor que a menor unidade exibida e permitir aumentar as casas. Não substituir o valor interno por zero.
+
+| Grandeza | Unidades de entrada previstas | Unidade inicial | Casas iniciais de exibição |
+| --- | --- | --- | --- |
+| CAP e DAP | cm ou m | cm | 2 em cm, 4 em m |
+| Área basal individual | Calculada em E2 | m² | 4 |
+| Altura e comprimento | m | m | 2 |
+| Área da parcela | m² ou ha | m² | 2 em m², 4 em ha |
+| Área basal por hectare | Calculada em E4 | m²/ha | 2 |
+| Volume | m³ | m³ | 4 |
+| Fator de forma | Adimensional | Adimensional | 4 |
+
+As casas são padrões de leitura escolhidos pelo assistente, ajustáveis pelo usuário. CAP/DAP em cm e m usam passos de exibição equivalentes. A entrada original mantém sua representação, sem arredondamento ao salvar. Para estatísticas, aplicar a convenção da grandeza correspondente após resolver D05.
+
+### Tolerâncias iniciais dos testes de E2
+
+Comparar o valor calculado `a` com a referência independente `b` por `|a − b| ≤ max(atol, rtol × |b|)`. Ambos devem ser finitos. A tolerância absoluta tem a unidade da comparação. A relativa é adimensional.
+
+| Grandeza comparada | Tolerância absoluta (atol) | Tolerância relativa (rtol) |
+| --- | --- | --- |
+| CAP/DAP normalizados em m | 0,000000000001 m (10⁻¹² m) | 10⁻¹² |
+| CAP/DAP expressos em cm | 0,0000000001 cm (10⁻¹⁰ cm) | 10⁻¹² |
+| Área basal individual em m² | 0,00000000000001 m² (10⁻¹⁴ m²) | 10⁻¹² |
+
+Esses limites iniciais acomodam diferenças numéricas nas poucas operações geométricas de E2 e permanecem muito abaixo dos passos de apresentação. Não são limites de erro de medição. Conversões de tolerância preservam a grandeza entre cm e m.
+
+Verificar em E2 se os testes detectam erros deliberados de unidade e arredondamento intermediário. Casos muito pequenos também precisam de comparação relativa e positividade, sem permitir que o piso absoluto aceite resultado zero indevido. Reavaliar os limites com evidência se os casos extremos exigirem. Não ampliar tolerâncias apenas para fazer um teste passar. Definir tolerâncias de somas, volumes e modelos antes dos respectivos blocos.
+
 ## Relações verificadas
 
 ### Circunferência, diâmetro e área
@@ -56,7 +92,7 @@ Ainda não há modelo ou coeficiente selecionado. Para cada modelo, registrar pu
 
 ## Verificação automatizada prevista
 
-Para cada método, comparar com um resultado obtido de forma independente, testar conversões equivalentes, limites e entradas inválidas. Definir tolerâncias absoluta e relativa por grandeza antes de executar os testes, com justificativa em D02. Testar formatação separadamente.
+Para cada método, comparar com um resultado obtido de forma independente, testar conversões equivalentes, limites e entradas inválidas. As tolerâncias de E2 estão acima e resolvem D02 para esse núcleo. Definir as das demais grandezas antes de executar seus testes. Testar formatação separadamente.
 
 | Caso sintético | Resultado esperado, sem arredondamento |
 | --- | --- |

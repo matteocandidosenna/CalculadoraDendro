@@ -1,6 +1,6 @@
 # DendroCalc
 
-Escreva em português brasileiro. Respeite o escopo do pedido atual. A arquitetura está em avaliação.
+Escreva em português brasileiro. Respeite o escopo do pedido atual. A base arquitetural foi definida em E1 e será validada na implementação.
 
 Consulte apenas o documento necessário para a tarefa.
 
