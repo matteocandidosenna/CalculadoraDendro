@@ -157,3 +157,43 @@ test('manifesto e ícones locais são utilizáveis para instalação', async ({ 
     expect(dimensions).toBe(icon.sizes);
   }
 });
+
+test('salva e reabre histórico local após recarregar', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Valor de DAP').fill('20');
+  await page.getByRole('button', { name: 'Calcular', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar no histórico', exact: true }).click();
+  await expect(page.getByText('Cálculo salvo no histórico local.', { exact: true })).toBeVisible();
+  await expect(page.getByText('DAP · 20 cm', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('DAP · 20 cm', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Abrir', exact: true }).click();
+  await expect(page.getByTestId('area-result')).toHaveText('0,0314 m²');
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'Excluir', exact: true }).click();
+  await expect(page.getByText('Nenhum cálculo salvo ainda.', { exact: true })).toBeVisible();
+});
+
+test('exporta Excel, PDF e cópia JSON e importa a cópia', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Valor de DAP').fill('30');
+  await page.getByRole('button', { name: 'Calcular', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar no histórico', exact: true }).click();
+  const downloadPdf = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'PDF', exact: true }).click();
+  expect((await downloadPdf).suggestedFilename()).toMatch(/\.pdf$/);
+  const downloadXlsx = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Excel', exact: true }).click();
+  expect((await downloadXlsx).suggestedFilename()).toMatch(/\.xlsx$/);
+  const downloadJson = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exportar histórico', exact: true }).click();
+  const backup = await downloadJson;
+  expect(backup.suggestedFilename()).toMatch(/\.json$/);
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'Excluir', exact: true }).click();
+  await expect(page.getByText('Nenhum cálculo salvo ainda.', { exact: true })).toBeVisible();
+  const backupPath = await backup.path();
+  if (!backupPath) throw new Error('O arquivo de cópia não foi criado.');
+  await page.setInputFiles('input[type=file]', backupPath);
+  await expect(page.getByText('1 cálculo(s) importado(s).', { exact: true })).toBeVisible();
+});

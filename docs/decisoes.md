@@ -9,6 +9,12 @@ O registro da entrevista abaixo atualiza o estado das decisões. A tabela preser
 - **D07 resolvida documentalmente.** O usuário delegou a escolha técnica ao assistente. A base adotada, alternativas e condições de revisão estão em [arquitetura](arquitetura.md). A escolha ainda precisa de validação prática.
 - **Interface e sequência.** Visual sóbrio com refinamento ao final. Começar com cálculo individual (9A), com ressalva do usuário sobre a facilidade da evolução. Reutilizar o motor por registro nas futuras tabelas. A entrada em lote exige identificação de árvores, validação e erros por linha e testes próprios. Não é considerada trivial.
 
+## Entrevista de E3 em 31/12/2026
+
+- **D03 resolvida.** Salvar somente por ação explícita, sem pergunta após cada cálculo. Mostrar data, tipo, entrada e principais resultados. Excluir com confirmação. Exportar e importar uma cópia JSON própria do histórico. Abrir registros exatamente como foram salvos.
+- **Exportação resolvida para E3.** PDF contém resultado, fórmulas, etapas, hipóteses e referência técnica. Excel contém resultados e memória de cálculo. Os três formatos são gerados localmente.
+- **Uso local.** O histórico fica no IndexedDB do navegador. Não há login, nuvem ou servidor de dados.
+
 ## Questões e critérios
 
 | ID | Questão a resolver | Encaminhamento proposto | Resolver até |

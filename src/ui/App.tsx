@@ -1,5 +1,7 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { convertInputUnit, submitIndividual, type CalculationRecord } from '../application/individual';
+import { createBackup, deleteRecord, importBackup, listRecords, saveRecord, type SavedRecord } from '../application/record';
+import { exportBackup, exportExcel, exportPdf } from '../application/export';
 import type { LengthUnit, MeasureKind } from '../domain/individual';
 import { formatStored, formatValue } from './format';
 import { OfflineStatus } from './OfflineStatus';
@@ -13,7 +15,11 @@ export function App() {
   const [error, setError] = useState('');
   const [lengthDecimals, setLengthDecimals] = useState(2);
   const [areaDecimals, setAreaDecimals] = useState(4);
+  const [history, setHistory] = useState<SavedRecord[]>([]);
+  const [storageMessage, setStorageMessage] = useState('');
+  const backupInput = useRef<HTMLInputElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  useEffect(() => { void listRecords().then(setHistory).catch(() => setStorageMessage('Histórico local indisponível neste navegador.')); }, []);
   const invalidate = () => { setRecord(null); setError(''); };
   function changeUnit(next: LengthUnit) {
     const converted = convertInputUnit(text, unit, next);
@@ -30,6 +36,23 @@ export function App() {
       setRecord(null); setError(outcome.error); input.current?.focus(); return;
     }
     setError(''); setRecord(outcome.value);
+  }
+  async function saveCurrent() {
+    if (!record) return;
+    try { const saved = await saveRecord(record); setHistory(current => [saved, ...current]); setStorageMessage('Cálculo salvo no histórico local.'); }
+    catch { setStorageMessage('Não foi possível salvar. Exporte uma cópia dos dados em uso.'); }
+  }
+  async function removeSaved(saved: SavedRecord) {
+    if (!window.confirm('Excluir este cálculo do histórico local?')) return;
+    try { await deleteRecord(saved.id); setHistory(current => current.filter(item => item.id !== saved.id)); setStorageMessage('Cálculo excluído.'); }
+    catch { setStorageMessage('Não foi possível excluir este cálculo.'); }
+  }
+  function openSaved(saved: SavedRecord) { setText(saved.originalText); setKind(saved.result.input.kind); setUnit(saved.result.input.unit); setRecord(saved); setError(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  async function handleImport(file: File | undefined) {
+    if (!file) return;
+    try { const result = await importBackup(JSON.parse(await file.text())); setHistory(result.records); setStorageMessage(`${result.imported} cálculo(s) importado(s).`); }
+    catch { setStorageMessage('Não foi possível importar esta cópia. Nenhum registro foi alterado.'); }
+    if (backupInput.current) backupInput.current.value = '';
   }
   const result = record?.result;
   const displayLength = (metres: number) => formatValue(unit === 'cm' ? metres * 100 : metres, lengthDecimals);
@@ -76,6 +99,7 @@ export function App() {
             {error && <p id="measurement-error" className={styles.error} role="alert">{error}</p>}
             <div className={styles.actions}>
               <button type="submit">Calcular</button>
+              <button type="button" className={styles.secondary} disabled={!record} onClick={() => void saveCurrent()}>Salvar no histórico</button>
               <button type="button" className={styles.secondary} onClick={() => { invalidate(); setText(''); input.current?.focus(); }}>Limpar</button>
             </div>
           </form>
@@ -132,10 +156,16 @@ export function App() {
           <p className={styles.hint}>Método de seção circular · versão {result.version}. Fórmulas e memória disponíveis offline após o preparo.</p>
         </details>
       </section>}
+      <section className={styles.memory} aria-labelledby="history-title">
+        <div className={styles.historyHeader}><div><h2 id="history-title">Histórico local</h2><p className={styles.hint}>Os registros ficam neste navegador e não são enviados para um servidor.</p></div>
+          <div className={styles.historyActions}><button type="button" className={styles.secondary} onClick={() => backupInput.current?.click()}>Importar cópia</button><button type="button" className={styles.secondary} disabled={!history.length} onClick={() => exportBackup(history, createBackup)}>Exportar histórico</button><input ref={backupInput} hidden type="file" accept="application/json,.json" onChange={event => void handleImport(event.target.files?.[0])} /></div></div>
+        {storageMessage && <p className={styles.success} role="status">{storageMessage}</p>}
+        {history.length ? <div className={styles.historyList}>{history.map(saved => <article key={saved.id} className={styles.historyItem}><div><strong>{saved.result.input.kind.toUpperCase()} · {saved.originalText} {saved.result.input.unit}</strong><span>{new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(saved.savedAt))} · Área basal {formatValue(saved.result.basalAreaM2, 4)} m²</span></div><div className={styles.historyActions}><button type="button" className={styles.secondary} onClick={() => openSaved(saved)}>Abrir</button><button type="button" className={styles.secondary} onClick={() => exportPdf(saved)}>PDF</button><button type="button" className={styles.secondary} onClick={() => exportExcel(saved)}>Excel</button><button type="button" className={styles.danger} onClick={() => void removeSaved(saved)}>Excluir</button></div></article>)}</div> : <p className={styles.empty}>Nenhum cálculo salvo ainda.</p>}
+      </section>
     </main>
     <footer className={styles.footer}>
       <OfflineStatus />
-      <p>Versão inicial · Os cálculos desta tela não são salvos ao fechar. Histórico e exportação serão incluídos no próximo bloco.</p>
+      <p>Histórico e exportação funcionam localmente, sem conta ou servidor.</p>
     </footer>
   </div>;
 }

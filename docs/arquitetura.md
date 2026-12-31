@@ -43,7 +43,7 @@ O motor retorna dados e passos estruturados, sem relógio, armazenamento ou aces
 
 A troca de unidade desloca o separador decimal no texto para preservar a medida digitada. Os resultados usam números de ponto flutuante sem arredondamento intermediário. Uma edição invalida o resultado anterior. A memória inclui fórmula, variáveis, substituição, resultado de cada etapa, hipóteses e identificação bibliográfica local.
 
-O processo de construção gera um Service Worker com a lista completa de recursos locais e uma versão derivada do conteúdo. Instalações incompletas descartam o cache novo. Atualizações aguardam o fechamento das janelas antigas. A ativação remove apenas caches antigos com o prefixo do aplicativo. IndexedDB e exportação não foram implementados neste bloco.
+O processo de construção gera um Service Worker com a lista completa de recursos locais e uma versão derivada do conteúdo. Instalações incompletas descartam o cache novo. Atualizações aguardam o fechamento das janelas antigas. A ativação remove apenas caches antigos com o prefixo do aplicativo. IndexedDB, cópia JSON e exportação local foram implementados em E3. Registros antigos são abertos com os valores salvos e não são recalculados automaticamente.
 
 O pacote contém ícones PNG e manifesto para instalação. A ferramenta Playwright verifica o manifesto e os recursos, mas a instalação pelo menu do navegador e pela Play Store não foi validada em aparelho físico.
 

@@ -12,7 +12,7 @@
 .inputs { display: grid; grid-template-columns: minmax(0, 1fr) 100px; gap: 16px; }
 .hint { color: var(--muted); font-size: 0.8rem; }
 .error { color: #9b241f; background: #fff2ef; padding: 12px; border-left: 3px solid #9b241f; }
-.actions { display: flex; gap: 12px; margin-top: 24px; }
+.actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
 .secondary { background: white; color: var(--green); }
 .note { color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 26px; font-size: 0.83rem; }
 .results { margin: 0; }
@@ -31,6 +31,16 @@
 .formula { font-family: ui-monospace, Consolas, monospace; background: #f1f5f1; padding: 12px; border-radius: 4px; }
 .footer { padding: 24px 0; color: var(--muted); font-size: 0.8rem; }
 .footer p { margin: 8px 0; }
+.historyHeader, .historyItem { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.historyHeader { align-items: flex-start; }
+.historyActions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.historyActions button { min-height: 38px; padding: 7px 12px; font-size: .85rem; }
+.historyList { display: grid; gap: 10px; }
+.historyItem { border-top: 1px solid var(--line); padding: 16px 0; }
+.historyItem span { display: block; color: var(--muted); font-size: .82rem; margin-top: 4px; }
+.success { color: #245e3d; background: #eef8f0; padding: 10px 12px; border-left: 3px solid #245e3d; }
+.danger { background: #fff; color: #9b241f; border-color: #9b241f; }
+button:disabled { opacity: .45; cursor: not-allowed; }
 @media (max-width: 700px) {
   .shell { padding: 0 16px; }
   .header { padding: 18px 0; }
@@ -39,4 +49,6 @@
   .layout { grid-template-columns: 1fr; gap: 16px; }
   .card, .memory { padding: 20px; }
   .results dd { font-size: 1.4rem; }
+  .historyHeader, .historyItem { align-items: flex-start; flex-direction: column; }
+  .historyActions { justify-content: flex-start; }
 }

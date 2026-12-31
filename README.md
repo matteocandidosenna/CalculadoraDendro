@@ -2,7 +2,7 @@
 
 Projeto de uma calculadora dendrométrica em português brasileiro para estudantes e profissionais de engenharia florestal. A proposta é permitir que uma pessoa faça cálculos em campo, confira cada etapa e leve os resultados para uma planilha ou relatório.
 
-**Fase atual** — primeira versão funcional do bloco 2. Converte CAP/DAP e calcula área basal individual, com unidades cm/m, memória de cálculo e uso offline após preparo inicial. Histórico e exportação pertencem ao bloco 3 e ainda não estão disponíveis. Veja o [registro de progresso](docs/progresso.md).
+**Fase atual** — bloco 3 implementado. Além de CAP/DAP e área basal individual, a aplicação salva no histórico local, reabre registros e exporta PDF, Excel e cópia JSON. Veja o [registro de progresso](docs/progresso.md).
 
 ## Executar localmente
 

@@ -16,8 +16,10 @@
     "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
+    "jspdf": "4.2.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "xlsx": "0.18.5"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
